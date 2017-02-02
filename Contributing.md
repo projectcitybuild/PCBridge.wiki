@@ -11,7 +11,7 @@ PCBridge is split up into several packages:
 * **Utilities** - PCBridge framework logic and helpers
 
 # Creating commands
-Each command is its own self-contained class that defines its properties and the logic to run when invoked.
+Each command is its own self-contained class that holds properties about it and the logic that runs when invoked.
 Here's an example command that will print out "Hello!" to the user when they type /hello.
 
 commands/**CommandHello.java**
@@ -57,10 +57,10 @@ The command must also be registered during boot in _PCBridge.java_'s onEnable().
     });
 
 ### Breaking down a command
-* GetName() - the text used to invoke this command in text (without the forward slash)
+* GetName() - the text used to invoke this command in-game (without the forward slash)
 * GetDescription() - the description shown about the command in /help
 * GetPermission() - the permission node the player must have to invoke the command
-* GetUsage() - the text shown to the player if they use the command incorrectly
+* GetUsage() - the help text shown to the player if they use the command incorrectly
 * OnExecute() - the logic that executes when the command is invoked
 
 OnExecute() must either return TRUE or FALSE. If you return FALSE, the player will be shown the text in GetUsage(). In other words, the boolean returned represents whether the command was correctly used.
