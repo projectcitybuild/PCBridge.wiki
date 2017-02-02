@@ -3,15 +3,14 @@ For those interested in contributing, this section will explain the internal des
 ---
 PCBridge is split up into several packages:
 
-* **Commands** - logic that reacts to in-game text commands (eg. /ban)
-* **Listeners** - logic that reacts to in-game events (eg. when a player connects to the server)
+* [Commands](#creating-commands) - logic that reacts to in-game text commands (eg. /ban)
+* [Listeners](#creating-listeners) - logic that reacts to in-game events (eg. when a player connects to the server)
 * **Tasks** - re-usable pieces of logic that can be used in asynchronous chains (eg. looking up a player name's UUID)
 * **Schema** - class representations of database tables
 * **Models** - data-objects - in other words, classes that just hold data or mutate that data (eg. a single player ban)
 * **Utilities** - PCBridge framework logic and helpers
 
-Creating commands
----
+# Creating commands
 Each command is its own self-contained class that defines its properties and the logic to run when invoked.
 Here's an example command that will print out "Hello World!" to the user when they type /hello.
 
@@ -78,3 +77,56 @@ The above will return the word Test! when the player presses [Tab] after /hello.
 
 ### Registration caveat
 PCBridge uses reflection to automatically register commands without having to type it again in resources/plugin.yml. However, **if another plugin registers the same command name, you will need to write it in resources/plugin.yml** to ensure PCBridge takes priority. An example of this can be seen where we override Essential's /ban, /unban and /mute by typing it in resources/plugin.yml.
+
+### Under the hood
+All commands are handled by utils/**CommandManager.java**. Every command registered @ boot time is stored in a dictionary, where the command name is the key. When Bukkit informs PCBridge that one of our commands has been invoked, we search the dictionary for the corresponding command and then invoke it.
+
+## Command prompts
+Command prompts are messages that prompt the user for a response (via command), within a time period. For example:
+_Type /next to view the next page_
+
+The prompt stores data which the /next command can then retrieve. If the user does not type /next within a certain time period, the prompt will automatically delete itself.
+
+### Creating a prompt
+Every command class that extends _AbstractCommand_ has access to the GetPromptManager() method. This will return an instance of _CommandPromptManager_ which can be used to either create a new prompt, or find an existing prompt.
+
+Here is an example from CommandCheckBans.java
+
+    // create a prompt so the user can use /showbans
+    GetPromptManager().Register("CHECKBAN", args.GetSender())
+                      .SetData("BANS", bans);
+
+And then here is CommandShowBans.java retrieving the prompt.
+
+    CommandPrompt prompt = GetPromptManager().GetPrompt("CHECKBAN", args.GetSender());
+    if(prompt != null)
+    {
+        List<PlayerBan> bans = (List<PlayerBan>) prompt.GetData("BANS");
+        DisplayBans(bans, args);
+				
+        GetPromptManager().DestroyPrompt("CHECKBAN", args.GetSender());
+        return true;
+    }
+
+# Creating listeners
+Creating a listener is similar to creating a command. Each event is a self-contained class (however, multiple classes can listen to the same event if you desire).
+
+Here's a listener that says Hello! to the player when they join the server:
+
+listeners/**OnPlayerJoinEvent.java**
+
+    public final class OnPlayerJoinEvent extends AbstractListener
+    {
+        @EventHandler(priority = EventPriority.MONITOR)
+        public void OnPlayerJoin(PlayerJoinEvent event)
+        {
+            event.getPlayer().sendMessage("Hello!");
+        }
+    }
+
+Register the listener in PCBridge, but under the listener manager this time:
+
+    _listenerManager = new ListenerManager(..., new AbstractListener[] {
+        new OnPlayerJoinEvent(),
+    });
+
