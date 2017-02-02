@@ -12,7 +12,7 @@ PCBridge is split up into several packages:
 
 # Creating commands
 Each command is its own self-contained class that defines its properties and the logic to run when invoked.
-Here's an example command that will print out "Hello World!" to the user when they type /hello.
+Here's an example command that will print out "Hello!" to the user when they type /hello.
 
 commands/**CommandHello.java**
 
