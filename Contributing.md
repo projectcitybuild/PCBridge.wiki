@@ -9,3 +9,49 @@ PCBridge is split up into several packages:
 * **Schema** - class representations of database tables
 * **Models** - data-objects (eg. a single player ban)
 * **Utilities** - PCBridge framework logic and helpers
+
+Creating commands
+---
+Each command is its own self-contained class that defines its properties and the logic to run when invoked.
+Here's an example command that will print out "Hello World!" to the user when they type /hello.
+
+commands/**CommandHello.java**
+    public class CommandHello extends AbstractCommand {
+
+        @Override
+        public String GetName() 
+        {
+            return "hello";
+        }
+	
+        @Override
+        public String GetDescription() 
+        {
+            return "Says hello to the player";
+        }
+
+        @Override
+        public String GetPermission() 
+        {
+            return "pcbridge.ban.mute";
+        }
+
+        @Override
+        public String GetUsage()
+        {
+            return "/hello";
+        }
+
+        @Override
+        public boolean OnExecute(CommandArgs args) 
+        {
+            args.GetSender().sendMessage("Hello!");
+        }
+    }
+
+The command must also be registered during boot in _PCBridge.java_.
+    _commandManager = new CommandManager(..., ..., new AbstractCommand[] {
+        new CommandHello(),
+    });
+
+All commands are handled by _CommandManager_ (utls/commands/CommandManager.java).
