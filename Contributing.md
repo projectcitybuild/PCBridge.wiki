@@ -50,7 +50,7 @@ commands/**CommandHello.java**
         }
     }
 
-The command must also be registered during boot in _PCBridge.java_.
+The command must also be registered during boot in _PCBridge.java_'s onEnable().
 
     _commandManager = new CommandManager(..., ..., new AbstractCommand[] {
         new CommandHello(),
