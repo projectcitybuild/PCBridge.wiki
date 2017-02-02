@@ -33,7 +33,7 @@ commands/**CommandHello.java**
         @Override
         public String GetPermission() 
         {
-            return "pcbridge.ban.mute";
+            return "pcbridge.hello";
         }
 
         @Override
