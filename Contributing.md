@@ -16,6 +16,7 @@ Each command is its own self-contained class that defines its properties and the
 Here's an example command that will print out "Hello World!" to the user when they type /hello.
 
 commands/**CommandHello.java**
+
     public class CommandHello extends AbstractCommand {
 
         @Override
@@ -46,6 +47,7 @@ commands/**CommandHello.java**
         public boolean OnExecute(CommandArgs args) 
         {
             args.GetSender().sendMessage("Hello!");
+            return true;
         }
     }
 
@@ -55,3 +57,12 @@ The command must also be registered during boot in _PCBridge.java_.
     });
 
 All commands are handled by _CommandManager_ (utls/commands/CommandManager.java).
+
+### Breaking down a command
+* GetName() - the text used to invoke this command in text (without the forward slash)
+* GetDescription() - the description shown about the command in /help
+* GetPermission() - the permission node the player must have to invoke the command
+* GetUsage() - the text shown to the player if they use the command incorrectly
+* OnExecute() - the logic that executes when the command is invoked
+
+OnExecute() must either return TRUE or FALSE. If you return FALSE, the player will be shown the text in GetUsage(). In other words, the boolean returned represents whether the command was correctly used.
