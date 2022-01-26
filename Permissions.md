@@ -25,6 +25,8 @@ These are individual permissions that can be given to fine tune what players are
 | `pcbridge.tp.toggle` |  |
 | `pcbridge.tp.use` |  |
 | `pcbridge.tp.here` |  |
+| `pcbridge.tpo.use` |  |
+| `pcbridge.tpo.here` |  |
 | `pcbridge.warp` |  |
 | `pcbridge.warp.use` |  |
 | `pcbridge.warp.create` |  |
