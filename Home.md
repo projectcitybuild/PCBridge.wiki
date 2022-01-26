@@ -11,7 +11,7 @@ A plugin to bridge Project City Build and its Minecraft servers
 * Warp, Spawn & Hub teleport facilitation
 
 ## Installation
-Visit the [installation](/installation) page for in-depth instructions on installing and configuring PCBridge.
+Visit the [installation](./installation) page for in-depth instructions on installing and configuring PCBridge.
 
 ## Permissions
 PCBridge provides granular control over user permissions. For a detailed list of permission nodes, visit the [permissions](./permissions) page.
@@ -20,4 +20,4 @@ PCBridge provides granular control over user permissions. For a detailed list of
 Get in touch via our [Discord](https://discord.gg/Wkr2GbJ) using the #support channel
 
 ## Contributing
-See [Contributing](/Contributing) for an explanation on PCBridge's internals. Please open an issue for any unexpected bugs.
+See [Contributing](./Contributing) for an explanation on PCBridge's internals. Please open an issue for any unexpected bugs.
