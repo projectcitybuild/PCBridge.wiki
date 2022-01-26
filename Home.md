@@ -14,7 +14,7 @@ A plugin to bridge Project City Build and its Minecraft servers
 Visit the [installation](/installation) page for in-depth instructions on installing and configuring PCBridge.
 
 ## Permissions
-PCBridge provides granular control over user permissions. For a detailed list of permission nodes, visit the [permissions](/permissions) page.
+PCBridge provides granular control over user permissions. For a detailed list of permission nodes, visit the [permissions](./permissions) page.
 
 ## Troubleshooting
 Get in touch via our [Discord](https://discord.gg/Wkr2GbJ) using the #support channel
