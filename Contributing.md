@@ -1,3 +1,5 @@
+<!--
+
 For those interested in contributing, this section will explain the internal design of PCBridge. A basic understanding of Java is assumed.
 
 ---
@@ -130,3 +132,4 @@ Register the listener in PCBridge, but under the listener manager this time:
         new OnPlayerJoinEvent(),
     });
 
+-->
