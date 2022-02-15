@@ -41,7 +41,15 @@ If you wish to use Redis, add your Redis connection details to the `redis` secti
 
 ### PCB API
 
-PCBridge uses the [Project City Build](https://projectcitybuild.com/) public API to fetch/send player ban data. Unfortunately it requires a token to use - but we're working on a way to allow this to be disabled or mocked.
+PCBridge uses the [Project City Build](https://projectcitybuild.com/) public API to fetch/send player ban data and synchronise ranks, but unfortunately it requires an access token to use.
+
+If you don't have this token (which you unlikely will outside of the production environment), you can disable the API via `config.yml`. By default it's disabled.
+
+```
+api:
+   enabled: false
+   ...
+```
 
 ### Dynmap integration
 
