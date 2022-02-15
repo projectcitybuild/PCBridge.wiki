@@ -38,3 +38,11 @@ It does require some set up however, so for local dev we can use flat files inst
 By default the plugin will use flat files. Make sure that the value of `shared_cache.flatfile.relative_path` in `config.yml` points to the same location in every Spigot/Paper server, or else data will not be synchronised.
 
 If you wish to use Redis, add your Redis connection details to the `redis` section inside `config.yml`
+
+### PCB API
+
+PCBridge uses the [Project City Build](https://projectcitybuild.com/) public API to fetch/send player ban data. Unfortunately it requires a token to use - but we're working on a way to allow this to be disabled or mocked.
+
+### Dynmap integration
+
+If PCBridge detects [dynmap](https://www.spigotmc.org/resources/dynmap%C2%AE.274/) in the Spigot/Paper server's plugin folder, it will attempt to enable support for drawing warp markers on the map. It's 100% optional and will simply disable the integration if it cannot successfully connect.
